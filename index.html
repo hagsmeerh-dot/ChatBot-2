@@ -1,0 +1,82 @@
+<!DOCTYPE html> <!-- تعريف نوع المستند -->
+<html lang="ar" dir="rtl"> <!-- اللغة العربية مع دعم RTL -->
+<head> <!-- رأس الصفحة -->
+    <meta charset="UTF-8"> <!-- ترميز الأحرف -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- إعدادات العرض للموبايل -->
+    <meta name="description" content="Chat Bot Template - Professional AI Assistant"> <!-- وصف الصفحة -->
+    <title>المساعد الذكي - Chat Bot</title> <!-- عنوان الصفحة -->
+    <link rel="stylesheet" href="style.css"> <!-- ربط ملف التنسيق -->
+</head>
+<body> <!-- جسم الصفحة -->
+    <!-- الحاوية الرئيسية للمحادثة -->
+    <main class="chat-container">
+        <!-- رأس المحادثة -->
+        <header class="chat-header">
+            <div class="chat-header__content"> <!-- محتوى الرأس -->
+                <div class="chat-header__avatar"> <!-- صورة المستخدم -->
+                    <!-- أيقونة SVG للمستخدم -->
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="chat-header__info"> <!-- معلومات الرأس -->
+                    <h1 class="chat-header__title">المساعد الذكي</h1> <!-- عنوان المحادثة -->
+                    <div class="chat-header__status"> <!-- حالة الاتصال -->
+                        <span class="status-indicator status-indicator--online"></span> <!-- مؤشر الحالة -->
+                        <span class="chat-header__subtitle">متصل الآن</span> <!-- نص الحالة -->
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- منطقة الرسائل -->
+        <section class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+            <!-- سيتم إدراج الرسائل هنا ديناميكياً -->
+        </section>
+
+        <!-- مؤشر الكتابة -->
+        <div class="typing-indicator" id="typingIndicator" aria-hidden="true">
+            <div class="typing-indicator__bubble"> <!-- فقاعة المؤشر -->
+                <span class="typing-indicator__dot"></span> <!-- نقطة متحركة -->
+                <span class="typing-indicator__dot"></span> <!-- نقطة متحركة -->
+                <span class="typing-indicator__dot"></span> <!-- نقطة متحركة -->
+            </div>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <footer class="chat-input-area">
+            <form class="chat-form" id="chatForm" novalidate> <!-- نموذج الإدخال -->
+                <!-- غلاف حقل الإدخال -->
+                <div class="chat-input-wrapper">
+                    <!-- نوع الحقل: نص، كلاس: chat-input، معرف: messageInput -->
+                    <input 
+                        type="text"
+                        class="chat-input"
+                        id="messageInput"
+                        placeholder="اكتب رسالتك هنا..."
+                        autocomplete="off"
+                        aria-label="رسالة المحادثة"
+                        maxlength="500"
+                    >
+                    <span class="chat-input__char-count" id="charCount">0/500</span> <!-- عداد الأحرف -->
+                </div>
+                <!-- نوع الزر: submit، كلاسات: chat-button chat-button--send، معرف: sendButton -->
+                <button 
+                    type="submit"
+                    class="chat-button chat-button--send"
+                    id="sendButton"
+                    aria-label="إرسال الرسالة"
+                >
+                    <!-- أيقونة SVG للإرسال -->
+                    <svg class="chat-button__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                    </svg>
+                    <span class="chat-button__text">إرسال</span> <!-- نص الزر -->
+                </button>
+            </form>
+        </footer>
+    </main>
+
+    <script src="script.js"></script> <!-- ربط ملف JavaScript -->
+</body>
+</html>

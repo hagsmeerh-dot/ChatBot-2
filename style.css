@@ -1,0 +1,522 @@
+/**
+ * Chat Bot Template - Professional Stylesheet
+ * Clean, semantic CSS with BEM methodology
+ * Supports RTL layout for Arabic language
+ * Modern design with smooth animations
+ */
+
+/* ============================================
+   RESET & BASE STYLES - إعادة تعيين الأنماط الأساسية
+   ============================================ */
+
+* { /* تحديد جميع العناصر */
+    margin: 0; /* إزالة الهوامش */
+    padding: 0; /* إزالة الحشو */
+    box-sizing: border-box; /* حساب الحجم مع الحدود */
+}
+
+:root { /* المتغيرات العامة للألوان والقيم */
+    --primary-color: #6366f1; /* اللون الأساسي */
+    --primary-dark: #4f46e5; /* اللون الأساسي الداكن */
+    --primary-light: #818cf8; /* اللون الأساسي الفاتح */
+    --secondary-color: #8b5cf6; /* اللون الثانوي */
+    --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* تدرج الخلفية */
+    --background-light: #f8fafc; /* خلفية فاتحة */
+    --text-primary: #1e293b; /* لون النص الأساسي */
+    --text-secondary: #64748b; /* لون النص الثانوي */
+    --text-white: #ffffff; /* لون النص الأبيض */
+    --border-color: #e2e8f0; /* لون الحدود */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* ظل صغير */
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* ظل متوسط */
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1); /* ظل كبير */
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1); /* ظل كبير جداً */
+    --radius-sm: 0.5rem; /* نصف قطر صغير */
+    --radius-md: 1rem; /* نصف قطر متوسط */
+    --radius-lg: 1.5rem; /* نصف قطر كبير */
+    --radius-full: 9999px; /* دائري كامل */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* انتقال سلس */
+}
+
+body { /* تنسيقات الجسم الرئيسية */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif; /* خطوط النظام */
+    background: var(--background-gradient); /* خلفية متدرجة */
+    background-attachment: fixed; /* تثبيت الخلفية */
+    min-height: 100vh; /* الحد الأدنى للارتفاع */
+    display: flex; /* عرض مرن */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    padding: 1rem; /* حشو داخلي */
+    color: var(--text-primary); /* لون النص */
+    -webkit-font-smoothing: antialiased; /* تحسين الخطوط */
+    -moz-osx-font-smoothing: grayscale; /* تحسين الخطوط */
+}
+
+/* ============================================
+   CHAT CONTAINER - حاوية المحادثة
+   ============================================ */
+
+.chat-container { /* الحاوية الرئيسية */
+    width: 100%; /* العرض الكامل */
+    max-width: 600px; /* الحد الأقصى للعرض */
+    height: 80vh; /* 80% من ارتفاع الشاشة */
+    max-height: 700px; /* الحد الأقصى للارتفاع */
+    background-color: var(--text-white); /* خلفية بيضاء */
+    border-radius: var(--radius-lg); /* زوايا دائرية */
+    box-shadow: var(--shadow-xl); /* ظل كبير */
+    display: flex; /* عرض مرن */
+    flex-direction: column; /* اتجاه عمودي */
+    overflow: hidden; /* إخفاء الفائض */
+    backdrop-filter: blur(10px); /* تأثير الضبابية */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* حد شفاف */
+}
+
+/* ============================================
+   CHAT HEADER - رأس المحادثة
+   ============================================ */
+
+.chat-header { /* رأس المحادثة */
+    background: var(--background-gradient); /* خلفية متدرجة */
+    color: var(--text-white); /* لون النص الأبيض */
+    padding: 1.5rem; /* حشو داخلي */
+    box-shadow: var(--shadow-md); /* ظل متوسط */
+}
+
+.chat-header__content { /* محتوى الرأس */
+    display: flex; /* عرض مرن */
+    align-items: center; /* محاذاة العناصر */
+    gap: 1rem; /* المسافة بين العناصر */
+}
+
+.chat-header__avatar { /* صورة المستخدم */
+    width: 48px; /* العرض */
+    height: 48px; /* الارتفاع */
+    border-radius: var(--radius-full); /* دائري كامل */
+    background: rgba(255, 255, 255, 0.2); /* خلفية شفافة */
+    display: flex; /* عرض مرن */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    flex-shrink: 0; /* عدم التقلص */
+    backdrop-filter: blur(10px); /* تأثير الضبابية */
+}
+
+.chat-header__avatar svg { /* أيقونة SVG */
+    width: 28px; /* العرض */
+    height: 28px; /* الارتفاع */
+    color: var(--text-white); /* لون أبيض */
+}
+
+.chat-header__info { /* معلومات الرأس */
+    flex: 1; /* يأخذ المساحة المتبقية */
+    min-width: 0; /* الحد الأدنى للعرض */
+}
+
+.chat-header__title { /* عنوان المحادثة */
+    font-size: 1.25rem; /* حجم الخط */
+    font-weight: 600; /* سماكة الخط */
+    margin-bottom: 0.25rem; /* هامش سفلي */
+    white-space: nowrap; /* عدم كسر السطر */
+    overflow: hidden; /* إخفاء الفائض */
+    text-overflow: ellipsis; /* تقصير النص */
+}
+
+.chat-header__status { /* حالة الاتصال */
+    display: flex; /* عرض مرن */
+    align-items: center; /* محاذاة العناصر */
+    gap: 0.5rem; /* المسافة بين العناصر */
+}
+
+.status-indicator { /* مؤشر الحالة */
+    width: 8px; /* العرض */
+    height: 8px; /* الارتفاع */
+    border-radius: var(--radius-full); /* دائري كامل */
+    display: inline-block; /* عرض كتلة */
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; /* حركة نبضية */
+}
+
+.status-indicator--online { /* حالة الاتصال */
+    background-color: #10b981; /* لون أخضر */
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); /* ظل */
+}
+
+@keyframes pulse { /* حركة النبض */
+    0%, 100% { /* البداية والنهاية */
+        opacity: 1; /* شفافية كاملة */
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); /* ظل */
+    }
+    50% { /* المنتصف */
+        opacity: 0.8; /* شفافية أقل */
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); /* ظل متوسع */
+    }
+}
+
+.chat-header__subtitle { /* نص فرعي */
+    font-size: 0.875rem; /* حجم الخط */
+    opacity: 0.9; /* شفافية */
+    font-weight: 400; /* سماكة عادية */
+}
+
+/* ============================================
+   MESSAGES AREA - منطقة الرسائل
+   ============================================ */
+
+.chat-messages { /* منطقة الرسائل */
+    flex: 1; /* يأخذ المساحة المتبقية */
+    overflow-y: auto; /* تمرير عمودي */
+    padding: 1.5rem; /* حشو داخلي */
+    background: linear-gradient(to bottom, #f8fafc 0%, #f1f5f9 100%); /* خلفية متدرجة */
+    display: flex; /* عرض مرن */
+    flex-direction: column; /* اتجاه عمودي */
+    gap: 1rem; /* المسافة بين الرسائل */
+    scroll-behavior: smooth; /* تمرير سلس */
+}
+
+/* Custom Scrollbar - شريط التمرير المخصص */
+.chat-messages::-webkit-scrollbar { /* شريط التمرير */
+    width: 8px; /* العرض */
+}
+
+.chat-messages::-webkit-scrollbar-track { /* مسار شريط التمرير */
+    background: transparent; /* خلفية شفافة */
+}
+
+.chat-messages::-webkit-scrollbar-thumb { /* مقبض شريط التمرير */
+    background: rgba(0, 0, 0, 0.2); /* خلفية شفافة */
+    border-radius: var(--radius-full); /* دائري كامل */
+    transition: var(--transition); /* انتقال سلس */
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover { /* عند التمرير */
+    background: rgba(0, 0, 0, 0.3); /* خلفية أغمق */
+}
+
+/* ============================================
+   MESSAGE BUBBLES - فقاعات الرسائل
+   ============================================ */
+
+.message { /* رسالة */
+    display: flex; /* عرض مرن */
+    flex-direction: column; /* اتجاه عمودي */
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* حركة دخول */
+    gap: 0.25rem; /* المسافة بين العناصر */
+}
+
+.message--user { /* رسالة المستخدم */
+    align-items: flex-end; /* محاذاة لليمين */
+}
+
+.message--bot { /* رسالة البوت */
+    align-items: flex-start; /* محاذاة لليسار */
+}
+
+@keyframes slideIn { /* حركة الدخول */
+    from { /* من */
+        opacity: 0; /* شفافية كاملة */
+        transform: translateY(10px) scale(0.95); /* تحويل */
+    }
+    to { /* إلى */
+        opacity: 1; /* شفافية كاملة */
+        transform: translateY(0) scale(1); /* تحويل */
+    }
+}
+
+.message__bubble { /* فقاعة الرسالة */
+    max-width: 75%; /* الحد الأقصى للعرض */
+    padding: 0.875rem 1.125rem; /* حشو داخلي */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    word-wrap: break-word; /* كسر الكلمات الطويلة */
+    line-height: 1.6; /* ارتفاع السطر */
+    font-size: 0.9375rem; /* حجم الخط */
+    position: relative; /* موضع نسبي */
+    transition: var(--transition); /* انتقال سلس */
+}
+
+.message--user .message__bubble { /* فقاعة رسالة المستخدم */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); /* خلفية متدرجة */
+    color: var(--text-white); /* لون النص الأبيض */
+    border-bottom-right-radius: var(--radius-sm); /* زاوية سفلية يمينية */
+    box-shadow: var(--shadow-md); /* ظل متوسط */
+}
+
+.message--user .message__bubble:hover { /* عند التمرير */
+    transform: translateY(-1px); /* رفع قليلاً */
+    box-shadow: var(--shadow-lg); /* ظل أكبر */
+}
+
+.message--bot .message__bubble { /* فقاعة رسالة البوت */
+    background-color: var(--text-white); /* خلفية بيضاء */
+    color: var(--text-primary); /* لون النص الأساسي */
+    border-bottom-left-radius: var(--radius-sm); /* زاوية سفلية يسارية */
+    box-shadow: var(--shadow-sm); /* ظل صغير */
+    border: 1px solid var(--border-color); /* حد */
+}
+
+.message--bot .message__bubble:hover { /* عند التمرير */
+    box-shadow: var(--shadow-md); /* ظل متوسط */
+}
+
+.message__timestamp { /* وقت الرسالة */
+    font-size: 0.75rem; /* حجم خط صغير */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    padding: 0 0.5rem; /* حشو أفقي */
+    margin-top: 0.25rem; /* هامش علوي */
+}
+
+/* ============================================
+   TYPING INDICATOR - مؤشر الكتابة
+   ============================================ */
+
+.typing-indicator { /* مؤشر الكتابة */
+    padding: 0 1.5rem 0.5rem; /* حشو */
+    display: none; /* مخفي افتراضياً */
+}
+
+.typing-indicator--visible { /* مرئي */
+    display: block; /* عرض كتلة */
+    animation: slideIn 0.3s ease-in; /* حركة ظهور */
+}
+
+.typing-indicator__bubble { /* فقاعة المؤشر */
+    background-color: var(--text-white); /* خلفية بيضاء */
+    border: 1px solid var(--border-color); /* حد */
+    border-radius: var(--radius-md); /* زوايا دائرية */
+    border-bottom-left-radius: var(--radius-sm); /* زاوية سفلية يسارية */
+    padding: 0.75rem 1rem; /* حشو داخلي */
+    display: inline-flex; /* عرض مرن */
+    align-items: center; /* محاذاة العناصر */
+    gap: 0.375rem; /* المسافة بين النقاط */
+    box-shadow: var(--shadow-sm); /* ظل صغير */
+}
+
+.typing-indicator__dot { /* نقطة المؤشر */
+    width: 8px; /* العرض */
+    height: 8px; /* الارتفاع */
+    border-radius: var(--radius-full); /* دائري كامل */
+    background-color: var(--text-secondary); /* لون خلفية */
+    animation: typing 1.4s infinite; /* حركة الكتابة */
+}
+
+.typing-indicator__dot:nth-child(2) { /* النقطة الثانية */
+    animation-delay: 0.2s; /* تأخير الحركة */
+}
+
+.typing-indicator__dot:nth-child(3) { /* النقطة الثالثة */
+    animation-delay: 0.4s; /* تأخير الحركة */
+}
+
+@keyframes typing { /* حركة الكتابة */
+    0%, 60%, 100% { /* البداية والوسط والنهاية */
+        transform: translateY(0); /* موضع عادي */
+        opacity: 0.7; /* شفافية */
+    }
+    30% { /* المنتصف */
+        transform: translateY(-10px); /* رفع */
+        opacity: 1; /* شفافية كاملة */
+    }
+}
+
+/* ============================================
+   INPUT AREA - منطقة الإدخال
+   ============================================ */
+
+.chat-input-area { /* منطقة الإدخال */
+    padding: 1rem 1.5rem; /* حشو داخلي */
+    background-color: var(--text-white); /* خلفية بيضاء */
+    border-top: 1px solid var(--border-color); /* حد علوي */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05); /* ظل علوي */
+}
+
+.chat-form { /* نموذج الإدخال */
+    display: flex; /* عرض مرن */
+    gap: 0.75rem; /* المسافة بين العناصر */
+    align-items: flex-end; /* محاذاة للأسفل */
+}
+
+.chat-input-wrapper { /* غلاف حقل الإدخال */
+    flex: 1; /* يأخذ المساحة المتبقية */
+    position: relative; /* موضع نسبي */
+}
+
+.chat-input { /* حقل الإدخال */
+    width: 100%; /* العرض الكامل */
+    padding: 0.875rem 1rem 0.875rem 3.5rem; /* حشو داخلي */
+    border: 2px solid var(--border-color); /* حد */
+    border-radius: var(--radius-full); /* دائري كامل */
+    font-size: 0.9375rem; /* حجم الخط */
+    font-family: inherit; /* وراثة الخط */
+    transition: var(--transition); /* انتقال سلس */
+    outline: none; /* إزالة الإطار الخارجي */
+    background-color: var(--background-light); /* خلفية فاتحة */
+    color: var(--text-primary); /* لون النص */
+}
+
+.chat-input:focus { /* عند التركيز */
+    border-color: var(--primary-color); /* لون الحد الأساسي */
+    background-color: var(--text-white); /* خلفية بيضاء */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); /* ظل ملون */
+}
+
+.chat-input::placeholder { /* نص التوضيحي */
+    color: var(--text-secondary); /* لون نص ثانوي */
+}
+
+.chat-input__char-count { /* عداد الأحرف */
+    position: absolute; /* موضع مطلق */
+    left: 1rem; /* من اليسار */
+    bottom: 0.5rem; /* من الأسفل */
+    font-size: 0.75rem; /* حجم خط صغير */
+    color: var(--text-secondary); /* لون نص ثانوي */
+    pointer-events: none; /* عدم التفاعل */
+}
+
+/* ============================================
+   BUTTONS - الأزرار
+   ============================================ */
+
+.chat-button { /* زر المحادثة */
+    padding: 0.875rem 1.5rem; /* حشو داخلي */
+    border: none; /* بدون حد */
+    border-radius: var(--radius-full); /* دائري كامل */
+    font-size: 0.9375rem; /* حجم الخط */
+    font-family: inherit; /* وراثة الخط */
+    font-weight: 500; /* سماكة متوسطة */
+    cursor: pointer; /* مؤشر يد */
+    transition: var(--transition); /* انتقال سلس */
+    outline: none; /* إزالة الإطار الخارجي */
+    display: flex; /* عرض مرن */
+    align-items: center; /* محاذاة العناصر */
+    justify-content: center; /* توسيط */
+    gap: 0.5rem; /* المسافة بين العناصر */
+    position: relative; /* موضع نسبي */
+    overflow: hidden; /* إخفاء الفائض */
+}
+
+.chat-button--send { /* زر الإرسال */
+    background: var(--background-gradient); /* خلفية متدرجة */
+    color: var(--text-white); /* لون نص أبيض */
+    box-shadow: var(--shadow-md); /* ظل متوسط */
+    min-width: 100px; /* الحد الأدنى للعرض */
+}
+
+.chat-button--send::before { /* قبل الزر */
+    content: ''; /* محتوى فارغ */
+    position: absolute; /* موضع مطلق */
+    top: 50%; /* من الأعلى */
+    left: 50%; /* من اليسار */
+    width: 0; /* عرض صفر */
+    height: 0; /* ارتفاع صفر */
+    border-radius: var(--radius-full); /* دائري كامل */
+    background: rgba(255, 255, 255, 0.2); /* خلفية شفافة */
+    transform: translate(-50%, -50%); /* تحويل */
+    transition: width 0.6s, height 0.6s; /* انتقال */
+}
+
+.chat-button--send:hover::before { /* عند التمرير */
+    width: 300px; /* عرض كبير */
+    height: 300px; /* ارتفاع كبير */
+}
+
+.chat-button--send:hover { /* عند التمرير */
+    transform: translateY(-2px); /* رفع قليلاً */
+    box-shadow: var(--shadow-lg); /* ظل أكبر */
+}
+
+.chat-button--send:active { /* عند الضغط */
+    transform: translateY(0); /* موضع عادي */
+    box-shadow: var(--shadow-md); /* ظل متوسط */
+}
+
+.chat-button--send:disabled { /* معطل */
+    opacity: 0.6; /* شفافية */
+    cursor: not-allowed; /* مؤشر ممنوع */
+    transform: none; /* بدون تحويل */
+    box-shadow: none; /* بدون ظل */
+}
+
+.chat-button--send:disabled:hover { /* معطل عند التمرير */
+    transform: none; /* بدون تحويل */
+}
+
+.chat-button__icon { /* أيقونة الزر */
+    width: 20px; /* العرض */
+    height: 20px; /* الارتفاع */
+    flex-shrink: 0; /* عدم التقلص */
+    position: relative; /* موضع نسبي */
+    z-index: 1; /* طبقة أعلى */
+}
+
+.chat-button__text { /* نص الزر */
+    position: relative; /* موضع نسبي */
+    z-index: 1; /* طبقة أعلى */
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - التصميم المتجاوب
+   ============================================ */
+
+@media (max-width: 768px) { /* شاشات متوسطة وصغيرة */
+    body { /* الجسم */
+        padding: 0; /* بدون حشو */
+    }
+
+    .chat-container { /* الحاوية */
+        height: 100vh; /* ارتفاع كامل */
+        max-height: 100vh; /* الحد الأقصى */
+        border-radius: 0; /* بدون زوايا */
+        border: none; /* بدون حد */
+    }
+
+    .chat-header { /* الرأس */
+        padding: 1rem 1.25rem; /* حشو أقل */
+    }
+
+    .chat-header__title { /* العنوان */
+        font-size: 1.125rem; /* حجم أصغر */
+    }
+
+    .chat-header__avatar { /* الصورة */
+        width: 40px; /* عرض أصغر */
+        height: 40px; /* ارتفاع أصغر */
+    }
+
+    .chat-header__avatar svg { /* الأيقونة */
+        width: 24px; /* عرض أصغر */
+        height: 24px; /* ارتفاع أصغر */
+    }
+
+    .chat-messages { /* الرسائل */
+        padding: 1rem; /* حشو أقل */
+    }
+
+    .message__bubble { /* الفقاعة */
+        max-width: 85%; /* عرض أكبر */
+        font-size: 0.875rem; /* حجم أصغر */
+        padding: 0.75rem 1rem; /* حشو أقل */
+    }
+
+    .chat-input-area { /* منطقة الإدخال */
+        padding: 0.875rem 1rem; /* حشو أقل */
+    }
+
+    .chat-button__text { /* نص الزر */
+        display: none; /* إخفاء */
+    }
+
+    .chat-button--send { /* زر الإرسال */
+        min-width: 48px; /* عرض أصغر */
+        padding: 0.875rem; /* حشو أقل */
+    }
+
+    .chat-input__char-count { /* عداد الأحرف */
+        display: none; /* إخفاء */
+    }
+}
+
+@media (max-width: 480px) { /* شاشات صغيرة جداً */
+    .chat-header__subtitle { /* النص الفرعي */
+        font-size: 0.75rem; /* حجم أصغر */
+    }
+
+    .message__bubble { /* الفقاعة */
+        max-width: 90%; /* عرض أكبر */
+    }
+}
